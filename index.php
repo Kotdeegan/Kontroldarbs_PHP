@@ -23,6 +23,27 @@
         echo "</table>";
         echo "<p>" . "Piedāvato kursu skaits ir " . count($kursi) . "</p>" . "<br>";
     ?>
+    <p>Pieteikums</p>
+    <form action="/functions.php" method="post">
+    <label for="vards">Vārds:</label>
+    <input type="text" id="vards" name="vards"><br>
+    <label for="epasts">E-pasts</label>
+    <input type="email" id="epasts" name="epasts"><br>
+    <div class="kursu izvele">
+        <label for="html"><?php echo $kursi["html"][0];?></label>
+        <input type="radio" id="html" name="kurss"><br>
+        <label for="css"><?php echo $kursi["css"][0];?></label>
+        <input type="radio" id="css" name="kurss"><br>
+        <label for="php"><?php echo $kursi["php"][0];?></label>
+        <input type="radio" id="php" name="kurss"><br>
+        <label for="git"><?php echo $kursi["git"][0];?></label>
+        <input type="radio" id="git" name="kurss"><br>
+    </div>
+    <label for="skaits">Studentu skaits</label>
+    <input type="number" id="skaits" name="skaits" min="1" max="5"><br>
+    <button type="sumbit">Iesniegt</button>
+    </form>
+
 
 </body>
 </html>
