@@ -24,7 +24,7 @@
         echo "<p>" . "Piedāvato kursu skaits ir " . count($kursi) . "</p>" . "<br>";
     ?>
     <p>Pieteikums</p>
-    <form action="/functions.php" method="post">
+    <form action="htmlspecialchars($_SERVER['PHP_SELF']" method="post">
     <label for="vards">Vārds:</label>
     <input type="text" id="vards" name="vards"><br>
 
@@ -54,9 +54,12 @@
     <label for="skaits">Studentu skaits</label>
     <input type="number" id="skaits" name="skaits" min="1" max="5"><br>
 
-    <button type="sumbit">Iesniegt</button>
+    <button type="sumbit" name="iesn">Iesniegt</button>
     </form>
-
+    <?php
+    parbaude($vards, $kurss, $skaits, $c);
+    echo aprekins();
+    ?>
 
 </body>
 </html>
