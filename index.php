@@ -27,6 +27,7 @@
     <form action="/functions.php" method="post">
     <label for="vards">Vārds:</label>
     <input type="text" id="vards" name="vards"><br>
+
     <label for="epasts">E-pasts</label>
     <input type="email" id="epasts" name="epasts"><br>
 <!--
@@ -48,10 +49,11 @@
                 <?php echo $a[0];?>
             </option>
         <?php endforeach; ?>
+    </select> 
 
-    </select>
     <label for="skaits">Studentu skaits</label>
     <input type="number" id="skaits" name="skaits" min="1" max="5"><br>
+
     <button type="sumbit">Iesniegt</button>
     </form>
 
