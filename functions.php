@@ -48,8 +48,9 @@
         }
         return $c;
     }
-        $skaits =(trim($_POST["skaits"]));
+        $skaits =($_POST["skaits"]);
     function aprekins(){
+        global $kurss;
         if (isset($_POST["iesn"])){
         $atgr = array();
         global $vards, $epasts, $kurss, $skaits, $c, $kursi;
@@ -57,8 +58,18 @@
             if ($skaits < 3){
                 $mult = 0;
             } else { $mult = 0.1;}
-            $ke= array_search($kurss, $kursi);
-            $starpsumma = $kursi[$ke][1]* (int) $skaits;
+
+            if ($_POST["kursi"] == "HTML pamati"){
+                $ke = 25.00;
+            } elseif ($_POST["kursi"] == "CSS pamati") {
+                $ke = 30.00;
+            } elseif ($_POST["kursi"] == "PHP pamati"){
+                $ke = 45.00;
+            } elseif ($_POST["kursi"] == "Git un Github"){
+                $ke = 20.00;
+            } else {$ke = 0.00;} // cringe, but works.
+
+            $starpsumma = $ke * (int) $skaits;
             $atlaide = $starpsumma * $mult;
             $cena = $starpsumma - $atlaide;
             $atgr = array($vards, $epasts, $kurss, $skaits, $starpsumma, $atlaide, $cena);
