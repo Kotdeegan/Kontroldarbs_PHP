@@ -29,16 +29,27 @@
     <input type="text" id="vards" name="vards"><br>
     <label for="epasts">E-pasts</label>
     <input type="email" id="epasts" name="epasts"><br>
+<!--
     <div class="kursu izvele">
-        <label for="html"><?php echo $kursi["html"][0];?></label>
+        <label for="html"><?php //echo $kursi["html"][0];?></label>
         <input type="radio" id="html" name="kurss"><br>
-        <label for="css"><?php echo $kursi["css"][0];?></label>
+        <label for="css"><?php //echo $kursi["css"][0];?></label>
         <input type="radio" id="css" name="kurss"><br>
-        <label for="php"><?php echo $kursi["php"][0];?></label>
+        <label for="php"><?php //echo $kursi["php"][0];?></label>
         <input type="radio" id="php" name="kurss"><br>
-        <label for="git"><?php echo $kursi["git"][0];?></label>
+        <label for="git"><?php //echo $kursi["git"][0];?></label>
         <input type="radio" id="git" name="kurss"><br>
-    </div>
+    </div> // pirmā kursu izvēles versija
+-->
+    <label for="kursi">Kursu izvele:</label>
+    <select name="kursi" id="kursi">
+    <?php foreach($kursi as $a): ?>
+            <option value="<?php echo $a[0];?>">
+                <?php echo $a[0];?>
+            </option>
+        <?php endforeach; ?>
+
+    </select>
     <label for="skaits">Studentu skaits</label>
     <input type="number" id="skaits" name="skaits" min="1" max="5"><br>
     <button type="sumbit">Iesniegt</button>
